@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: rely-odoo
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: HOST
+        fromService:
+          name: rely-postgres
+          type: pserv
+          property: host
+      - key: USER
+        value: odoo
+      - key: PASSWORD
+        value: Rely@2026
+    disk:
+      name: odoo-data
+      mountPath: /var/lib/odoo
+      sizeGB: 1
+
+  - type: pserv
+    name: rely-postgres
+    runtime: docker
+    dockerContext: .
+    dockerfilePath: ./Dockerfile.postgres
+    envVars:
+      - key: POSTGRES_DB
+        value: postgres
+      - key: POSTGRES_USER
+        value: odoo
+      - key: POSTGRES_PASSWORD
+        value: Rely@2026
+    disk:
+      name: postgres-data
+      mountPath: /var/lib/postgresql/data
+      sizeGB: 1

@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  odoo:
+    image: odoo:17.0
+    container_name: rely-odoo
+    depends_on:
+      - db
+    ports:
+      - "8069:8069"
+    environment:
+      - HOST=db
+      - USER=odoo
+      - PASSWORD=Rely@2026
+    volumes:
+      - odoo-data:/var/lib/odoo
+      - odoo-addons:/mnt/extra-addons
+      - odoo-config:/etc/odoo
+    restart: unless-stopped
+
+  db:
+    image: postgres:15
+    container_name: rely-postgres
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_USER=odoo
+      - POSTGRES_PASSWORD=Rely@2026
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  odoo-data:
+  odoo-addons:
+  odoo-config:
+  postgres-data:
